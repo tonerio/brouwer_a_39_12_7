@@ -1,0 +1,127 @@
+version: "v0.4"
+
+project:
+  name: "The maximum size of a binary constant-weight code A(39,12,7)"
+  description: >-
+    A binary code of length 39, minimum distance at least 12 and weight 7
+    has at most 21 words. We check a matching construction and classify
+    the possible incidence structures on 22 words. Neither of the two
+    residual graphs has a decomposition into cliques of order four.
+    A universal coverage theorem connects arbitrary prism partitions
+    to 1,134 support rows. Kernel-checked obstructions exclude every lift.
+  authors: [tonerio]
+  responsible_maintainers: [tonerio]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.CO, cs.IT]
+  msc2020: [94B25, 05B40, 05C70]
+
+sources:
+  - title: "Bounds for binary constant weight codes"
+    authors: ["A. E. Brouwer"]
+    id: "https://aeb.win.tue.nl/codes/Andw.html#d12"
+    type: other
+    location: "d = 12, n = 39, w = 7, interval 21–22 viewed 15 December 2026"
+    relationship: background
+    note: "Source of the table entry whose upper bound is sharpened."
+    license: unknown
+    author_endorsement: not-contacted
+  - title: "a39.12.7.21, a binary code of size 21"
+    authors: ["A. E. Brouwer"]
+    id: "https://aeb.win.tue.nl/codes/cwc/d12/a39.12.7.21"
+    type: other
+    location: "The 21 words linked from Brouwer’s table"
+    relationship: formalizes
+    note: >-
+      We credit Brouwer as the table maintainer. WordTable.packed21 encodes
+      its 819 bits in row order. WordTable.checked21 checks the witness.
+    license: unknown
+    author_endorsement: not-contacted
+  - title: "A new table of constant weight codes"
+    authors: ["A. E. Brouwer", "J. B. Shearer", "N. J. A. Sloane", "W. D. Smith"]
+    type: paper
+    location: "IEEE Transactions on Information Theory 36 (1990), 1334–1380"
+    relationship: background
+    note: "Historical context for the tables. The 21-word witness comes from the online entry."
+    license: unknown
+    author_endorsement: not-contacted
+  - title: "Packings in Septuples"
+    authors: ["R. G. Stanton", "D. M. F. Stone", "E. A. Ruet d’Auteuil"]
+    id: "https://combinatorialpress.com/article/jcmcc/Volume%2010/vol-10-paper%207.pdf"
+    type: paper
+    location: "JCMCC 10 (1991), 97–104, frequency table on p. 103 and Lemmas 16–17"
+    relationship: background
+    note: "The frequency table gives 31 points of frequency four in the grid profile. Both profiles are derived from the incidence constraints here."
+    license: unknown
+    author_endorsement: not-contacted
+  - title: "Heuristic Construction of Constant Weight Binary Codes"
+    authors: ["Roberto Montemanni", "Derek H. Smith"]
+    id: "https://aris.supsi.ch/server/api/core/bitstreams/6260d047-dbaf-43dd-911b-82661b398a13/content#page=17"
+    location: "IDSIA-12-07, Table 12"
+    type: paper
+    relationship: background
+    note: "The row for A(39,12,7) reports an improvement from 19 to 21 with upper bound 22."
+    license: unknown
+    author_endorsement: not-contacted
+  - title: "A(39,12,7) = 21"
+    authors: ["Brendan Carroll"]
+    id: "https://github.com/SuperDangerous/A-39-12-7/blob/34fb53f397ee3d7455938b687288acb776d2c3a2/docs/A-39-12-7.pdf"
+    type: paper
+    location: "Computational research draft dated 12 December 2026"
+    relationship: independently-proves
+    note: >-
+      Carroll gave a computational proof of the upper bound. Both arguments
+      use the same two residual profiles. Here the grid obstruction, support
+      coverage and triangle exclusions are proved in Lean using independently
+      generated certificates. Bounded searches of arXiv, OpenAlex, Palomar and
+      GitHub on 15 December 2026 found no prior complete Lean 4 proof among
+      the results examined. We claim no priority for the numerical result
+      or for formal verification.
+    license: unknown
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/SuperDangerous/A-39-12-7/tree/34fb53f397ee3d7455938b687288acb776d2c3a2"
+    relationship: other
+    note: >-
+      The conditional Lean theorem Teams.upper21_if assumes the cycle and
+      grid exclusions. A separate local comparison tested that interface.
+      The proof here establishes both exclusions and uses no adapter,
+      source files or search data from that repository.
+
+status:
+  scope: >-
+    Both the construction and the universal bound are unconditional.
+    The two statement placeholders in Challenge.lean are excluded from
+    the proof counts. The orbit check is supplementary.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: ConstantWeight.sharp_set
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: ConstantWeight.greatest_size
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT"]
+      tool_setup: >-
+        Lean 4.36.0 and Mathlib with lake, leanchecker, and Comparator, plus Rust and Python search programs used to construct finite witnesses verified in the Lean kernel.
+  notes: >-
+    Developed under the author's direction using AI-assisted proof search, Lean 4
+    formalization, and documentation workflows, with every theorem and certificate
+    checked independently by the Lean 4 kernel, leanchecker, and Comparator.
+
+review:
+  status: self-assessed
+  notes: >-
+    Verified mechanically via lake build (-DwarningAsError=true), axiom audit, leanchecker, and multi-kernel Comparator alongside author inspection of the specification in Challenge.lean; not externally peer-reviewed.
